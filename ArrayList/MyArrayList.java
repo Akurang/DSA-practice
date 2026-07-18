@@ -34,8 +34,61 @@ class MyArrayList<T>{
         size++;
     }
 
-    
+    //get method
 
+    public T get(int index){
+
+        if (index >=0 && index<size ){
+            return (T) data[index];
+        }
+        return null;
+    }
+
+
+    //remove method
+
+
+    public T remove(int index){
+        if (index >=0 && index<size ){
+            T removed = (T) data[index];
+
+            for(int i = index; i<size-1;i++){
+                data[i] = data[i+1];
+            }
+            data[size-1] = null;
+            size--;
+
+            return removed;
+        }
+
+        return null;
+    }
+
+    
+    //size method
+
+    public int size(){
+        return size;
+    }
+
+    
+    //empty method
+
+
+    public boolean isEmpty(){
+        return size==0;
+    }
+
+    //display method
+
+    public void display(){
+        for (int i = 0; i< size; i++){
+            System.out.print(get(i));
+        }
+    }
 
 
 }
+
+
+
