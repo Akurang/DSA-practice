@@ -87,6 +87,16 @@ class MyArrayList<T>{
         }
     }
 
+    //setters
+
+    public void set(int index, T element){
+
+        if (index >=0 && index<size ){
+            data[index] = element;
+        }
+        
+    }
+
 
 }
 
