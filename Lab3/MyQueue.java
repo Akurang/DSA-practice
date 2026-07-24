@@ -2,8 +2,8 @@ package DSA_practice.Lab3;
 
 public class MyQueue<T> {
 
-    MyStack<T> inStack;
-    MyStack<T> outStack;
+    private MyStack<T> inStack;
+    private MyStack<T> outStack;
 
     MyQueue() {
         inStack = new MyStack<>();

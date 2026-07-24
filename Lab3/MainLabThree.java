@@ -1,9 +1,10 @@
 package DSA_practice.Lab3;
+import java.util.Scanner;
 
 public class MainLabThree {
 
     // helper method
-    static int precedence(String op) {
+    private static int precedence(String op) {
         switch (op) {
             case "+":
             case "-":
@@ -17,18 +18,25 @@ public class MainLabThree {
     }
 
     public static void main(String[] args) {
-        String expression  = " ( A + B";
-        String[] infix = expression.split(" ");
+
+        Scanner scanner = new Scanner(System.in);
+        
+        System.out.print("Enter an infix expression: ");
+
+        String expression  = scanner.nextLine();
+
+        String[] key = expression.split(" ");
         // String[] operators = {"+","-","*","/"};
 
         MyQueue<String> input = new MyQueue<>();
-
-        for(int i=0; i<infix.length; i++){
-            input.enqueue(infix[i]);
-        }
-       
         MyStack<String> operator = new MyStack<>();
         MyQueue<String> output = new MyQueue<>();
+
+        for(String i: key){
+            input.enqueue(i);
+        }
+       
+        
         
         while(!input.isEmpty()){
             String current = input.dequeue();
@@ -64,8 +72,9 @@ public class MainLabThree {
 
         //dequeue
 
-        System.out.println("Postfix format for the given expression " + expression);
         System.out.println();
+        System.out.println("Postfix expression ");
+        
 
         while(!output.isEmpty()){
             System.out.print(output.dequeue() + " ");

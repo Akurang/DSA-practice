@@ -2,25 +2,25 @@ package DSA_practice.Lab3;
 
 public class MyStack<T> {
     
-    private int size;
+
     private int capacity;
     private Object[] data;
     private int top;
 
     public MyStack(){
-        size = 0;
+    
         capacity = 10;
         data = new Object[capacity];
         top = -1;
     }
 
     public void push (T element){
-        if(size==capacity){
+        if(top==data.length-1){
             capacity *=2;
 
             Object[] data1 = new Object[capacity];
 
-            for(int i =0; i<size; i++){
+            for(int i =0; i<= top; i++){
                 data1[i] = data[i];
             }
 
@@ -28,18 +28,20 @@ public class MyStack<T> {
 
         }
 
-        data[size] = element;
-        top = size;
-        size++;
+        data[top+1] = element;
+        top++;
     }
 
     @SuppressWarnings("unchecked")
 
     public T pop(){
-        T value = (T) data[size-1];
-        data[size-1] = null;
+        if (isEmpty()) {
+            throw new RuntimeException("Stack is empty");
+        }
 
-        size--;
+        T value = (T) data[top];
+        data[top] = null;
+
         top--;
 
         return value;  
@@ -48,7 +50,11 @@ public class MyStack<T> {
 
     @SuppressWarnings("unchecked")
     public T peek(){
-        return (T) data[size-1];
+        if (isEmpty()) {
+            throw new RuntimeException("Stack is empty");
+        }
+
+        return (T) data[top];
     }
 
 
@@ -57,7 +63,7 @@ public class MyStack<T> {
     }
 
     public int size(){
-        return size;
+        return top + 1;
     }
 
 
